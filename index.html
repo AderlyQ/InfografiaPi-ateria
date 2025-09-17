@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión para Piñatería - Infografía</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #ff6b6b;
+            --secondary-color: #4ecdc4;
+            --accent-color: #ffd166;
+            --dark-color: #2b2d42;
+            --light-color: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+            padding-bottom: 2rem;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem 0;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .section-title {
+            color: var(--dark-color);
+            border-left: 5px solid var(--primary-color);
+            padding-left: 15px;
+            margin: 2rem 0 1.5rem;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-header {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            font-weight: bold;
+        }
+        
+        .tech-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 3rem;
+            margin: 2rem 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            height: 100%;
+            width: 3px;
+            background: var(--secondary-color);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -3rem;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            border: 4px solid var(--secondary-color);
+        }
+        
+        .badge-custom {
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+            font-weight: 600;
+        }
+        
+        .database-table {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .table-name {
+            font-weight: bold;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .table-field {
+            padding: 5px 10px;
+            border-bottom: 1px dashed #ddd;
+        }
+        
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+            border-radius: 20px 20px 0 0;
+        }
+        
+        .feature-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .feature-list li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .feature-list li::before {
+            content: "✓";
+            color: var(--secondary-color);
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .nav-tabs .nav-link.active {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+        }
+        
+        .nav-tabs .nav-link {
+            color: var(--dark-color);
+            font-weight: 500;
+        }
+        
+        .sub-nav {
+            background-color: #e9ecef;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .sub-nav .nav-link {
+            color: var(--dark-color);
+            font-weight: 500;
+            border-radius: 5px;
+            margin: 0 5px;
+        }
+        
+        .sub-nav .nav-link.active {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .code-block {
+            background-color: #2b2d42;
+            color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        
+        .entity-relation {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .diagram {
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .diagram-placeholder {
+            background: linear-gradient(45deg, #f0f0f0 25%, transparent 25%, transparent 75%, #f0f0f0 75%, #f0f0f0), 
+                         linear-gradient(45deg, #f0f0f0 25%, transparent 25%, transparent 75%, #f0f0f0 75%, #f0f0f0);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .header h3 {
+                font-size: 1.2rem;
+            }
+        }
+        
+        .content-section {
+            display: none;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header text-center">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-store"></i>
+            </div>
+            <h1 class="display-4 fw-bold">Sistema de Gestión para Piñatería</h1>
+            <h3 class="fw-normal">Sistema web para gestión de clientes, productos y ventas</h3>
+            <p class="mt-3">Proyecto académico - Universidad Continental</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Main Navigation -->
+        <ul class="nav nav-tabs mb-4" id="mainTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="intro-tab" data-bs-toggle="tab" data-bs-target="#intro" type="button" role="tab">Introducción</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="database-tab" data-bs-toggle="tab" data-bs-target="#database" type="button" role="tab">Base de Datos</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="app-tab" data-bs-toggle="tab" data-bs-target="#app" type="button" role="tab">Aplicación</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="github-tab" data-bs-toggle="tab" data-bs-target="#github" type="button" role="tab">GitHub</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="conclusions-tab" data-bs-toggle="tab" data-bs-target="#conclusions" type="button" role="tab">Conclusiones</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="team-tab" data-bs-toggle="tab" data-bs-target="#team" type="button" role="tab">Equipo</button>
+            </li>
+        </ul>
+
+        <div class="tab-content" id="mainTabContent">
+            <!-- Introducción -->
+            <div class="tab-pane fade show active" id="intro" role="tabpanel">
+                <h2 class="section-title">Introducción al Proyecto</h2>
+                
+                <ul class="nav nav-pills sub-nav" id="introSubNav" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="objectives-tab" data-bs-toggle="pill" data-bs-target="#objectives" type="button" role="tab">Objetivos</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="scope-tab" data-bs-toggle="pill" data-bs-target="#scope" type="button" role="tab">Alcance</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="context-tab" data-bs-toggle="pill" data-bs-target="#context" type="button" role="tab">Contexto</button>
+                    </li>
+                </ul>
+                
+                <div class="tab-content" id="introSubNavContent">
+                    <div class="tab-pane fade show active" id="objectives" role="tabpanel">
+                        <div class="card">
+                            <div class="card-header">Objetivo Principal</div>
+                            <div class="card-body">
+                                <p>Desarrollar una aplicación web para la gestión de clientes, productos y ventas, orientada a pequeñas y medianas empresas del sector piñatería.</p>
+                                <p>El sistema busca facilitar el registro, control y seguimiento de las operaciones comerciales, permitiendo una mayor organización de la información y optimización de procesos.</p>
+                            </div>
+                        </div>
+                        
+                        <h4 class="mt-4">Objetivos Específicos</h4>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5><i class="fas fa-plus-circle me-2"></i>Operaciones CRUD</h5>
+                                        <p>Implementar operaciones CRUD (Crear, Leer, Actualizar, Eliminar) para clientes, productos y ventas, permitiendo una gestión completa de los datos.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5><i class="fas fa-calculator me-2"></i>Cálculos Automáticos</h5>
+                                        <p>Automatizar el cálculo de totales en las ventas, incluyendo IGV (18%) según la normativa peruana, para agilizar el proceso de facturación.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mt-3">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5><i class="fas fa-check-circle me-2"></i>Validaciones</h5>
+                                        <p>Validar la integridad de los datos ingresados por el usuario para garantizar la consistencia y calidad de la información en el sistema.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mt-3">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5><i class="fas fa-users me-2"></i>Interfaz Amigable</h5>
+                                        <p>Ofrecer una interfaz clara y amigable para los usuarios finales, con especial atención a la experiencia de usuario y usabilidad.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-pane fade" id="scope" role="tabpanel">
+                        <div class="card">
+                            <div class="card-header">Alcance del Sistema</div>
+                            <div class="card-body">
+                                <p>El sistema desarrollado tiene como alcance principal la gestión integral de una piñatería, abarcando los siguientes módulos:</p>
+                                
+                                <div class="row mt-4">
+                                    <div class="col-md-4">
+                                        <div class="card h-100">
+                                            <div class="card-header text-center">Gestión de Clientes</div>
+                                            <div class="card-body">
+                                                <p>Registro de clientes con sus datos personales y de contacto, incluyendo:</p>
+                                                <ul>
+                                                    <li>Nombre completo</li>
+                                                    <li>DNI (Documento Nacional de Identidad)</li>
+                                                    <li>Dirección</li>
+                                                    <li>Teléfono</li>
+                                                    <li>Correo electrónico</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="card h-100">
+                                            <div class="card-header text-center">Gestión de Productos</div>
+                                            <div class="card-body">
+                                                <p>Administración de productos, con información como:</p>
+                                                <ul>
+                                                    <li>Nombre del producto</li>
+                                                    <li>Descripción detallada</li>
+                                                    <li>Precio unitario</li>
+                                                    <li>Stock disponible</li>
+                                                    <li>Categoría del producto</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="card h-100">
+                                            <div class="card-header text-center">Gestión de Ventas</div>
+                                            <div class="card-body">
+                                                <p>Creación de ventas asociadas a clientes, con:</p>
+                                                <ul>
+                                                    <li>Detalle de productos vendidos</li>
+                                                    <li>Cálculo de subtotales</li>
+                                                    <li>Cálculo automático de IGV (18%)</li>
+                                                    <li>Cálculo del total</li>
+                                                    <li>Fecha de venta</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-4">
+                                    <h5>Funcionalidades Adicionales</h5>
+                                    <ul>
+                                        <li><strong>Reportes básicos:</strong> Visualización de ingresos generados en el listado de ventas.</li>
+                                        <li><strong>Validaciones:</strong> Controles para evitar ventas sin detalle o con totales en cero, además de validaciones de datos en clientes y productos.</li>
+                                        <li><strong>Control de versiones:</strong> Uso de GitHub con commits documentados en tres versiones.</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="alert alert-info mt-4">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    <strong>Escalabilidad:</strong> El sistema está diseñado para ser escalable, de modo que en el futuro puedan añadirse funcionalidades adicionales como reportes avanzados, dashboards, exportación de datos o autenticación de usuarios.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-pane fade" id="context" role="tabpanel">
+                        <div class="card">
+                            <div class="card-header">Contexto del Proyecto</div>
+                            <div class="card-body">
+                                <h5>Antecedentes</h5>
+                                <p>Este proyecto se desarrolla como parte de la asignatura "Diseño de Software" en la Universidad Continental.</p>
+                                <p>El trabajo práctico consiste en el desarrollo de un sistema web completo para la gestión de una piñatería, aplicando los conceptos y técnicas aprendidas durante el curso.</p>
+                                
+                                <h5 class="mt-4">Metodología de Desarrollo</h5>
+                                <p>El proyecto se ha desarrollado siguiendo una metodología iterativa e incremental, con tres versiones principales:</p>
+                                
+                                <div class="timeline">
+                                    <div class="timeline-item">
+                                        <h5>Versión 1</h5>
+                                        <p>Estructura inicial con navegación básica entre las secciones principales: Home, Clientes, Productos y Ventas.</p>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <h5>Versión 2</h5>
+                                        <p>CRUD completo para clientes, productos y ventas, permitiendo todas las operaciones básicas de gestión.</p>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <h5>Versión 3</h5>
+                                        <p>Validaciones, mejoras visuales y cálculos automáticos, con especial atención a la experiencia de usuario.</p>
+                                    </div>
+                                </div>
+                                
+                                <h5 class="mt-4">Tecnologías Principales</h5>
+                                <div class="row text-center mt-3">
+                                    <div class="col-md-3 col-6 mb-3">
+                                        <i class="fab fa-windows tech-icon"></i>
+                                        <h6>ASP.NET Core</h6>
+                                    </div>
+                                    <div class="col-md-3 col-6 mb-3">
+                                        <i class="fas fa-database tech-icon"></i>
+                                        <h6>SQL Server</h6>
+                                    </div>
+                                    <div class="col-md-3 col-6 mb-3">
+                                        <i class="fab fa-bootstrap tech-icon"></i>
+                                        <h6>Bootstrap 5</h6>
+                                    </div>
+                                    <div class="col-md-3 col-6 mb-3">
+                                        <i class="fab fa-github tech-icon"></i>
+                                        <h6>GitHub</h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Base de Datos -->
+            <div class="tab-pane fade" id="database" role="tabpanel">
+                <h2 class="section-title">Diseño de Base de Datos</h2>
+                
+                <ul class="nav nav-pills sub-nav" id="databaseSubNav" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="model-tab" data-bs-toggle="pill" data-bs-target="#model" type="button" role="tab">Modelo ER</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="tables-tab" data-bs-toggle="pill" data-bs-target="#tables" type="button" role="tab">Tablas</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="relations-tab" data-bs-toggle="pill" data-bs-target="#relations" type="button" role="tab">Relaciones</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="technical-tab" data-bs-toggle="pill" data-bs-target="#technical" type="button" role="tab">Consideraciones Técnicas</button>
+                    </li>
+                </ul>
+                
+                <div class="tab-content" id="databaseSubNavContent">
+                    <div class="tab-pane fade show active" id="model" role="tabpanel">
+                        <div class="card">
+                            <div class="card-header">Modelo Entidad-Relación (DER)</div>
+                            <div class="card-body">
+                                <p>La base de datos fue diseñada para reflejar las principales entidades y relaciones necesarias en el sistema de gestión de la piñatería.</p>
+                                
+                                <h5 class="mt-4">Entidades Principales</h5>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <ul class="list-group">
+                                            <li class="list-group-item"><strong>Cliente</strong> - Almacena información de los clientes de la piñatería</li>
+                                            <li class="list-group-item"><strong>Producto</strong> - Contiene los productos disponibles para la venta</li>
+                                            <li class="list-group-item"><strong>Categoría</strong> - Clasifica los productos por categorías</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <ul class="list-group">
+                                            <li class="list-group-item"><strong>Venta</strong> - Registra las transacciones de venta</li>
+                                            <li class="list-group-item"><strong>DetalleVenta</strong> - Almacena los productos incluidos en cada venta</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                                <div class="diagram mt-4">
+                                    <h5>Diagrama Entidad-Relación</h5>
+                                    <div class="diagram-placeholder">
+                                        <p class="text-muted">Diagrama conceptual de las relaciones entre entidades</p>
+                                    </div>
+                                    <p class="mt-2">El diagrama muestra cómo se relacionan las entidades principales del sistema:</p>
+                                    <ul>
+                                        <li>Un <strong>Cliente</strong> puede tener varias <strong>Ventas</strong></li>
+                                        <li>Una <strong>Venta</strong> puede incluir varios <strong>Productos</strong> mediante la tabla intermedia <strong>DetalleVenta</strong></li>
+                                        <li>Un <strong>Producto</strong> pertenece a una <strong>Categoría</strong></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-pane fade" id="tables" role="tabpanel">
+                        <div class="card">
+                            <div class="card-header">Descripción de Tablas</div>
+                            <div class="card-body">
+                                <p>La base de datos está compuesta por cinco tablas principales que almacenan toda la información del sistema:</p>
+                                
+                                <div class="database-table mt-4">
+                                    <div class="table-name">Tabla: Cliente</div>
+                                    <div class="table-field"><strong>ClienteID (PK)</strong> - Identificador único del cliente</div>
+                                    <div class="table-field"><strong>NombreCliente</strong> - Nombre completo del cliente</div>
+                                    <div class="table-field"><strong>DNI</strong> - Documento Nacional de Identidad (único)</div>
+                                    <div class="table-field"><strong>Direccion</strong> - Dirección del cliente</div>
+                                    <div class="table-field"><strong>Telefono</strong> - Número de contacto</div>
+                                    <div class="table-field"><strong>Email</strong> - Correo electrónico</div>
+                                </div>
+                                
+                                <div class="database-table">
+                                    <div class="table-name">Tabla: Producto</div>
+                                    <div class="table-field"><strong>ProductoID (PK)</strong> - Identificador único del producto</div>
+                                    <div class="table-field"><strong>NombreProducto</strong> - Nombre del producto (ej. Piñata de unicornio)</div>
+                                    <div class="table-field"><strong>Descripcion</strong> - Detalles del producto</div>
+                                    <div class="table-field"><strong>Precio</strong> - Precio unitario</div>
+                                    <div class="table-field"><strong>Stock</strong> - Cantidad disponible en inventario</div>
+                                    <div class="table-field"><strong>CategoriaID (FK)</strong> - Relación con la categoría del producto</div>
+                                </div>
+                                
+                                <div class="database-table">
+                                    <div class="table-name">Tabla: Categoría</div>
+                                    <div class="table-field"><strong>CategoriaID (PK)</strong> - Identificador de la categoría</div>
+                                    <div class="table-field"><strong>NombreCategoría</strong> - Nombre de la categoría (ej. Cumpleaños, Temáticos)</div>
+                                    <div class="table-field"><strong>Descripcion</strong> - Descripción general de la categoría</div>
+                                </div>
+                                
+                                <div class="database-table">
+                                    <div class="table-name">Tabla: Venta</div>
+                                    <div class="table-field"><strong>VentaID (PK)</strong> - Identificador de la venta</div>
+                                    <div class="table-field"><strong>ClienteID (FK)</strong> - Relación con el cliente que realizó la compra</div>
+                                    <div class="table-field"><strong>FechaVenta</strong> - Fecha en que se realizó la venta</div>
+                                    <div class="table-field"><strong>Subtotal</strong> - Monto antes de impuestos</div>
+                                    <div class="table-field"><strong>IGV</strong> - Impuesto general a las ventas (18%)</div>
+                                    <div class="table-field"><strong>Total</strong> - Monto total de la venta</div>
+                                </div>
+                                
+                                <div class="database-table">
+                                    <div class="table-name">Tabla: DetalleVenta</div>
+                                    <div class="table-field"><strong>DetalleID (PK)</strong> - Identificador del detalle</div>
+                                    <div class="table-field"><strong>VentaID (FK)</strong> - Relación con la venta</div>
+                                    <div class="table-field"><strong>ProductoID (FK)</strong> - Relación con el producto vendido</div>
+                                    <div class="table-field"><strong>Cantidad</strong> - Número de unidades vendidas</div>
+                                    <div class="table-field"><strong>PrecioUnitario</strong> - Precio por unidad al momento de la venta</div>
+                                    <div class="table-field"><strong>IGV</strong> - Impuesto aplicado al detalle</div>
+                                    <div class="table-field"><strong>Subtotal (calculado)</strong> - Cantidad × PrecioUnitario</div>
+                                    <div class="table-field"><strong>TotalConIGV (calculado)</strong> - Subtotal + IGV (18%)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-pane fade" id="relations" role="tabpanel">
+                        <div class="card">
+                            <div class="card-header">Relaciones entre Entidades</div>
+                            <div class="card-body">
+                                <p>Las tablas de la base de datos están relacionadas mediante claves foráneas que garantizan la integridad referencial de los datos.</p>
+                                
+                                <h5 class="mt-4">Principales Relaciones</h5>
+                                <div class="entity-relation">
+                                    <h6>Relación Cliente - Venta</h6>
+                                    <p>Un cliente puede tener múltiples ventas, pero cada venta pertenece a un único cliente.</p>
+                                    <p><strong>Tipo:</strong> Uno a muchos (1:N)</p>
+                                    <p><strong>Implementación:</strong> La tabla Venta contiene ClienteID como clave foránea que referencia Cliente.ClienteID</p>
+                                </div>
+                                
+                                <div class="entity-relation mt-3">
+                                    <h6>Relación Venta - DetalleVenta</h6>
+                                    <p>Una venta puede contener múltiples detalles de venta, pero cada detalle pertenece a una única venta.</p>
+                                    <p><strong>Tipo:</strong> Uno a muchos (1:N)</p>
+                                    <p><strong>Implementación:</strong> La tabla DetalleVenta contiene VentaID como clave foránea que referencia Venta.VentaID</p>
+                                </div>
+                                
+                                <div class="entity-relation mt-3">
+                                    <h6>Relación Producto - DetalleVenta</h6>
+                                    <p>Un producto puede aparecer en múltiples detalles de venta, y cada detalle de venta corresponde a un producto específico.</p>
+                                    <p><strong>Tipo:</strong> Uno a muchos (1:N)</p>
+                                    <p><strong>Implementación:</strong> La tabla DetalleVenta contiene ProductoID como clave foránea que referencia Producto.ProductoID</p>
+                                </div>
+                                
+                                <div class="entity-relation mt-3">
+                                    <h6>Relación Categoría - Producto</h6>
+                                    <p>Una categoría puede contener múltiples productos, pero cada producto pertenece a una única categoría.</p>
+                                    <p><strong>Tipo:</strong> Uno a muchos (1:N)</p>
+                                    <p><strong>Implementación:</strong> La tabla Producto contiene CategoriaID como clave foránea que referencia Categoria.CategoriaID</p>
+                                </div>
+                                
+                                <h5 class="mt-4">Integridad Referencial</h5>
+                                <p>Para preservar la consistencia de los datos, se han definido reglas de eliminación en cascada:</p>
+                                <ul>
+                                    <li>Si se elimina un cliente, se eliminan automáticamente todas sus ventas y los detalles asociados</li>
+                                    <li>Si se elimina una venta, se eliminan automáticamente todos sus detalles</li>
+                                    <li>Si se elimina un producto, se eliminan automáticamente todos los detalles de venta que lo referencian</li>
+                                    <li>Si se elimina una categoría, se eliminan automáticamente todos los productos asociados</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-pane fade" id="technical" role="tabpanel">
+                        <div class="card">
+                            <div class="card-header">Consideraciones Técnicas</div>
+                            <div class="card-body">
+                                <p>El diseño y la implementación de la base de datos se realizaron considerando aspectos técnicos que garantizan la eficiencia, escalabilidad y seguridad del sistema.</p>
+                                
+                                <h5 class="mt-4">Motor de Base de Datos</h5>
+                                <ul>
+                                    <li>Se utilizó <strong>SQL Server Express</strong> por su compatibilidad con Visual Studio y Entity Framework Core.</li>
+                                    <li>El sistema es fácilmente escalable a SQL Server Standard o Azure SQL Database en entornos de producción.</li>
+                                </ul>
+                                
+                                <h5 class="mt-4">Conexión y Migraciones</h5>
+                                <ul>
+                                    <li>La conexión se configuró en <code>appsettings.json</code> mediante cadenas de conexión con usuario sa y contraseña segura.</li>
+                                    <li>Se aplicaron migraciones de Entity Framework Core para la creación de tablas, relaciones y carga inicial de datos.</li>
+                                    <li>Se definieron scripts SQL de respaldo en caso de necesitar regenerar la base de datos sin migraciones.</li>
+                                </ul>
+                                
+                                <h5 class="mt-4">Integridad y Restricciones</h5>
+                                <ul>
+                                    <li>Uso de claves primarias en todas las tablas para identificar de manera única cada registro.</li>
+                                    <li>Relaciones con llaves foráneas y reglas de eliminación en cascada para preservar la consistencia referencial.</li>
+                                    <li>Validaciones de campos obligatorios (ej. nombre del cliente, precio del producto, fechas de venta).</li>
+                                    <li>Restricciones UNIQUE para evitar duplicados en campos críticos como DNI de clientes.</li>
+                                </ul>
+                                
+                                <h5 class="mt-4">Mantenibilidad y Escalabilidad</h5>
+                                <ul>
+                                    <li>La base de datos fue diseñada en <strong>3ra Forma Normal (3FN)</strong> para eliminar redundancias y mejorar consistencia.</li>
+                                    <li>Modularidad: las tablas están separadas en dominios (Clientes, Productos, Ventas) para facilitar futuras ampliaciones.</li>
+                                    <li>Escalabilidad: el sistema permite añadir nuevos módulos (ej. reportes, inventario avanzado) sin alterar el núcleo existente.</li>
+                                    <li>Se utilizaron campos calculados para mantener consistencia en valores derivados como subtotales y totales.</li>
+                                </ul>
+                                
+                                <h5 class="mt-4">Rendimiento</h5>
+                                <ul>
+                                    <li>Se crearon índices en campos frecuentemente consultados para mejorar el rendimiento de las consultas.</li>
+                                    <li>Se normalizó la base de datos para reducir la redundancia de datos y mejorar la eficiencia en el almacenamiento.</li>
+                                    <li>Se utilizaron tipos de datos apropiados para cada campo para optimizar el espacio de almacenamiento.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Aplicación Web -->
+            <div class="tab-pane fade" id="app" role="tabpanel">
+                <h2 class="section-title">Desarrollo de la Aplicación Web</h2>
+                
+                <ul class="nav nav-pills sub-nav" id="appSubNav" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="architecture-tab" data-bs-toggle="pill" data-bs-target="#architecture" type="button" role="tab">Arquitectura</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="functionality-tab" data-bs-toggle="pill" data-bs-target="#functionality" type="button" role="tab">Funcionalidades</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="crud-tab" data-bs-toggle="pill" data-bs-target="#crud" type="button" role="tab">Operaciones CRUD</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="validation-tab" data-bs-toggle="pill" data-bs-target="#validation" type="button" role="tab">Validaciones</button>
+                    </li>
+                </ul>
+                
+                <div class="tab-content" id="appSubNavContent">
+                    <div class="tab-pane fade show active" id="architecture" role="tabpanel">
+                        <div class="card">
+                            <div class="card-header">Arquitectura del Sistema</div>
+                            <div class="card-body">
+                                <p>El sistema fue desarrollado bajo el patrón Modelo-Vista-Controlador (MVC) utilizando ASP.NET Core MVC, lo que permite una separación clara de responsabilidades y un código más mantenible.</p>
+                                
+                                <h5 class="mt-4">Componentes Principales</h5>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="card h-100">
+                                            <div class="card-header text-center">Modelo (Models)</div>
+                                            <div class="card-body">
+                                                <p>Contiene las entidades Cliente, Producto, Categoría, Venta y DetalleVenta, con sus respectivas validaciones mediante Data Annotations.</p>
+                                                <p>Los modelos representan la estructura de datos y la lógica de negocio de la aplicación.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="card h-100">
+                                            <div class="card-header text-center">Vista (Views)</div>
+                                            <div class="card-body">
+                                                <p>Implementadas con Razor Pages, incluyendo formularios estilizados con Bootstrap 5 y scripts para validación en cliente.</p>
+                                                <p>Las vistas se encargan de presentar la información al usuario y capturar sus interacciones.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="card h-100">
+                                            <div class="card-header text-center">Controlador (Controllers)</div>
+                                            <div class="card-body">
+                                                <p>Gestiona la lógica de negocio para manejar operaciones CRUD y cálculos automáticos (ej. IGV y total en ventas).</p>
+                                                <p>Los controladores procesan las solicitudes HTTP, interactúan con los modelos y devuelven las vistas apropiadas.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <h5 class="mt-4">Tecnologías Utilizadas</h5>
+                                <div class="row text-center mt-3">
+                                    <div class="col-md-3 col-6 mb-3">
+                                        <i class="fab fa-microsoft tech-icon"></i>
+                                        <h6>ASP.NET Core 7.0</h6>
+                                        <p>Framework principal para el desarrollo web</p>
+                                    </div>
+                                    <div class="col-md-3 col-6 mb-3">
+                                        <i class="fas fa-database tech-icon"></i>
+                                        <h6>Entity Framework Core</h6>
+                                        <p>ORM para el acceso a datos</p>
+                                    </div>
+                                    <div class="col-md-3 col-6 mb-3">
+                                        <i class="fas fa-server tech-icon"></i>
+                                        <h6>SQL Server</h6>
+                                        <p>Sistema de gestión de base de datos</p>
+                                    </div>
+                                    <div class="col-md-3 col-6 mb-3">
+                                        <i class="fab fa-bootstrap tech-icon"></i>
+                                        <h6>Bootstrap 5</h6>
+                                        <p>Framework CSS para el diseño responsive</p>
+                                    </div>
+                                </div>
+                                
+                                <h5 class="mt-4">Flujo de la Aplicación</h5>
+                                <div class="diagram-placeholder">
+                                    <p class="text-muted">Diagrama de flujo de la aplicación MVC</p>
+                                </div>
+                                <ol class="mt-3">
+                                    <li>El usuario realiza una solicitud a través del navegador</li>
+                                    <li>El controlador correspondiente recibe la solicitud</li>
+                                    <li>El controlador interactúa con el modelo para procesar los datos</li>
+                                    <li>El modelo accede a la base de datos a través de Entity Framework</li>
+                                    <li>El controlador selecciona la vista apropiada y le pasa los datos</li>
+                                    <li>La vista renderiza el HTML final con los datos proporcionados</li>
+                                    <li>El HTML se devuelve al navegador del usuario</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-pane fade" id="functionality" role="tabpanel">
+                        <div class="card">
+                            <div class="card-header">Funcionalidades Implementadas</div>
+                            <div class="card-body">
+                                <p>El sistema cubre los módulos principales de una piñatería local, proporcionando herramientas completas para la gestión del negocio.</p>
+                                
+                                <h5 class="mt-4">Módulo de Clientes</h5>
+                                <div class="card">
+                                    <div class="card-body">
+                                        <p>Gestión completa de la información de clientes con las siguientes funcionalidades:</p>
+                                        <ul>
+                                            <li><strong>Registro de clientes:</strong> Formulario para ingresar datos personales (Nombre, DNI, dirección, teléfono, correo)</li>
+                                            <li><strong>Listado de clientes:</strong> Tabla responsive con paginación, búsqueda y ordenamiento</li>
+                                            <li><strong>Edición de clientes:</strong> Capacidad para modificar la información de clientes existentes</li>
+                                            <li><strong>Eliminación de clientes:</strong> Funcionalidad para eliminar clientes con confirmación</li>
+                                            <li><strong>Validaciones:</strong> Tanto en servidor como en cliente para garantizar la integridad de los datos</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                                <h5 class="mt-4">Módulo de Productos</h5>
+                                <div class="card">
+                                    <div class="card-body">
+                                        <p>Gestión del inventario de productos con las siguientes funcionalidades:</p>
+                                        <ul>
+                                            <li><strong>Registro de productos:</strong> Formulario para ingresar información de productos (nombre, descripción, precio, stock, categoría)</li>
+                                            <li><strong>Gestión de categorías:</strong> Capacidad para crear y administrar categorías de productos</li>
+                                            <li><strong>Control de stock:</strong> Seguimiento de la cantidad disponible de cada producto</li>
+                                            <li><strong>Listado de productos:</strong> Visualización en forma de tabla o cuadrícula con imágenes</li>
+                                            <li><strong>Validaciones:</strong> Precio mayor a 0, stock no negativo, categoría obligatoria</li>
+                                            <li><strong>Selección de categorías:</strong> Mediante dropdown para facilitar la clasificación</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                                <h5 class="mt-4">Módulo de Ventas</h5>
+                                <div class="card">
+                                    <div class="card-body">
+                                        <p>Gestión del proceso de ventas con las siguientes funcionalidades:</p>
+                                        <ul>
+                                            <li><strong>Registro de ventas:</strong> Formulario para crear nuevas ventas asociadas a clientes</li>
+                                            <li><strong>Selección de productos:</strong> Interfaz para agregar productos a la venta con cantidades</li>
+                                            <li><strong>Cálculos automáticos:</strong> Cálculo de subtotal, IGV (18%) y total en tiempo real</li>
+                                            <li><strong>Listado de ventas:</strong> Visualización histórica de todas las ventas realizadas</li>
+                                            <li><strong>Detalle de venta:</strong> Vista detallada de los productos incluidos en cada venta</li>
+                                            <li><strong>Reportes básicos:</strong> Visualización de ingresos generados en el listado de ventas</li>
+                                            <li><strong>Validaciones:</strong> Cliente obligatorio, subtotal mayor a 0, evitar ventas sin detalle</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                                <h5 class="mt-4">Características Adicionales</h5>
+                                <ul>
+                                    <li><strong>Interfaz responsive:</strong> Adaptada para funcionar correctamente en dispositivos móviles y tablets</li>
+                                    <li><strong>Navegación intuitiva:</strong> Menú de navegación claro y fácil de usar</li>
+                                    <li><strong>Feedback visual:</strong> Mensajes de confirmación y notificaciones de estado</li>
+                                    <li><strong>Experiencia de usuario:</strong> Diseño centrado en la usabilidad y eficiencia</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-pane fade" id="crud" role="tabpanel">
+                        <div class="card">
+                            <div class="card-header">Operaciones CRUD</div>
+                            <div class="card-body">
+                                <p>Se implementaron operaciones CRUD (Crear, Leer, Actualizar, Eliminar) completas para cada módulo del sistema, permitiendo una gestión integral de los datos.</p>
+                                
+                                <h5 class="mt-4">CRUD para Clientes</h5>
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>Operación</th>
+                                                <th>Descripción</th>
+                                                <th>Función</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Crear</strong></td>
+                                                <td>Registrar un nuevo cliente en el sistema</td>
+                                                <td>Agregar clientes con todos sus datos personales y de contacto</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Listar</strong></td>
+                                                <td>Visualizar todos los clientes registrados</td>
+                                                <td>Mostrar lista de clientes con opciones de búsqueda y filtrado</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Editar</strong></td>
+                                                <td>Modificar la información de un cliente existente</td>
+                                                <td>Actualizar datos de clientes previamente registrados</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Ver Detalles</strong></td>
+                                                <td>Consultar información detallada de un cliente</td>
+                                                <td>Mostrar todos los datos de un cliente específico</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Eliminar</strong></td>
+                                                <td>Remover un cliente del sistema</td>
+                                                <td>Eliminar clientes con confirmación y validación de dependencias</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                
+                                <h5 class="mt-4">CRUD para Productos</h5>
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>Operación</th>
+                                                <th>Descripción</th>
+                                                <th>Función</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Crear</strong></td>
+                                                <td>Agregar un nuevo producto al inventario</td>
+                                                <td>Registrar productos con nombre, descripción, precio, stock y categoría</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Listar</strong></td>
+                                                <td>Visualizar todos los productos disponibles</td>
+                                                <td>Mostrar catálogo de productos con imágenes e información básica</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Editar</strong></td>
+                                                <td>Modificar la información de un producto existente</td>
+                                                <td>Actualizar datos de productos, incluyendo precio y stock</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Ver Detalles</strong></td>
+                                                <td>Consultar información detallada de un producto</td>
+                                                <td>Mostrar todos los datos de un producto específico</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Eliminar</strong></td>
+                                                <td>Remover un producto del inventario</td>
+                                                <td>Eliminar productos con confirmación y validación de dependencias</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                
+                                <h5 class="mt-4">CRUD para Ventas</h5>
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>Operación</th>
+                                                <th>Descripción</th>
+                                                <th>Función</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Crear</strong></td>
+                                                <td>Registrar una nueva venta en el sistema</td>
+                                                <td>Generar ventas asociadas a clientes con múltiples productos</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Listar</strong></td>
+                                                <td>Visualizar todas las ventas realizadas</td>
+                                                <td>Mostrar historial de ventas con información resumida</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Editar</strong></td>
+                                                <td>Modificar una venta existente</td>
+                                                <td>Actualizar información de ventas, incluyendo productos y cantidades</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Ver Detalles</strong></td>
+                                                <td>Consultar información detallada de una venta</td>
+                                                <td>Mostrar todos los datos de una venta específica, incluidos productos</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Eliminar</strong></td>
+                                                <td>Remover una venta del sistema</td>
+                                                <td>Eliminar ventas con confirmación y validación</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                
+                                <div class="alert alert-info mt-4">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    <strong>Nota:</strong> Al crear o editar ventas, el sistema recalcula automáticamente el IGV (18%) y el Total based on el subtotal y los productos incluidos.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-pane fade" id="validation" role="tabpanel">
+                        <div class="card">
+                            <div class="card-header">Validaciones y Control de Errores</div>
+                            <div class="card-body">
+                                <p>Se implementaron validaciones exhaustivas tanto en el cliente como en el servidor para garantizar la integridad y calidad de los datos ingresados al sistema.</p>
+                                
+                                <h5 class="mt-4">Validaciones para Clientes</h5>
+                                <div class="card">
+                                    <div class="card-body">
+                                        <ul>
+                                            <li><strong>Nombre obligatorio:</strong> El campo nombre no puede estar vacío</li>
+                                            <li><strong>DNI obligatorio y de 8 dígitos:</strong> Validación de formato y longitud del DNI</li>
+                                            <li><strong>Email con formato válido:</strong> Verificación de estructura de correo electrónico</li>
+                                            <li><strong>DNI único:</strong> No se permiten clientes duplicados con el mismo DNI</li>
+                                            <li><strong>Validaciones adicionales:</strong>
+                                                <ul>
+                                                    <li>Longitud máxima para campos de texto</li>
+                                                    <li>Formato válido para número de teléfono</li>
+                                                    <li>Campos opcionales y obligatorios claramente diferenciados</li>
+                                                </ul>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                                <h5 class="mt-4">Validaciones para Productos</h5>
+                                <div class="card">
+                                    <div class="card-body">
+                                        <ul>
+                                            <li><strong>Nombre obligatorio:</strong> El campo nombre del producto no puede estar vacío</li>
+                                            <li><strong>Precio obligatorio y mayor a 0:</strong> Validación de valor positivo para el precio</li>
+                                            <li><strong>Stock no negativo:</strong> El stock no puede ser un valor negativo</li>
+                                            <li><strong>Categoría obligatoria:</strong> Todo producto debe pertenecer a una categoría</li>
+                                            <li><strong>Validaciones adicionales:</strong>
+                                                <ul>
+                                                    <li>Longitud máxima para nombre y descripción</li>
+                                                    <li>Formato decimal correcto para el precio</li>
+                                                    <li>Valor entero para el stock</li>
+                                                </ul>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                                <h5 class="mt-4">Validaciones para Ventas</h5>
+                                <div class="card">
+                                    <div class="card-body">
+                                        <ul>
+                                            <li><strong>Cliente obligatorio:</strong> Toda venta debe estar asociada a un cliente</li>
+                                            <li><strong>Subtotal mayor a 0:</strong> Validación de que la venta tiene un valor positivo</li>
+                                            <li><strong>IGV calculado automáticamente:</strong> IGV = 18% del subtotal</li>
+                                            <li><strong>Total calculado automáticamente:</strong> Total = Subtotal + IGV</li>
+                                            <li><strong>Validaciones adicionales:</strong>
+                                                <ul>
+                                                    <li>Fecha de venta no puede ser futura</li>
+                                                    <li>Al menos un producto debe ser agregado a la venta</li>
+                                                    <li>Las cantidades deben ser números enteros positivos</li>
+                                                    <li>Validación de stock disponible al registrar la venta</li>
+                                                </ul>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                                <h5 class="mt-4">Mecanismos de Validación</h5>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="card h-100">
+                                            <div class="card-header">Validación en Cliente</div>
+                                            <div class="card-body">
+                                                <p>Implementada mediante JavaScript y atributos HTML5 para una experiencia de usuario responsive:</p>
+                                                <ul>
+                                                    <li>Validación en tiempo real mientras el usuario escribe</li>
+                                                    <li>Mensajes de error específicos y contextuales</li>
+                                                    <li>Prevención de envío de formularios con errores</li>
+                                                    <li>Mejora del rendimiento al reducir peticiones al servidor</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card h-100">
+                                            <div class="card-header">Validación en Servidor</div>
+                                            <div class="card-body">
+                                                <p>Implementada en ASP.NET Core usando Data Annotations y lógica personalizada:</p>
+                                                <ul>
+                                                    <li>Validación de reglas de negocio complejas</li>
+                                                    <li>Protección contra manipulación de datos desde el cliente</li>
+                                                    <li>Validación de integridad referencial y consistencia de datos</li>
+                                                    <li>Manejo seguro de excepciones y errores</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <h5 class="mt-4">Manejo de Errores</h5>
+                                <ul>
+                                    <li><strong>Páginas de error personalizadas:</strong> Para diferentes tipos de errores HTTP (404, 500, etc.)</li>
+                                    <li><strong>Mensajes de error amigables:</strong> Información clara para el usuario sin detalles técnicos</li>
+                                    <li><strong>Registro de errores:</strong> Logging de excepciones para diagnóstico y monitoreo</li>
+                                    <li><strong>Recuperación elegante:</strong> Mecanismos para recuperarse de errores sin interrumpir la experiencia del usuario</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- GitHub -->
+            <div class="tab-pane fade" id="github" role="tabpanel">
+                <h2 class="section-title">Control en GitHub</h2>
+                
+                <ul class="nav nav-pills sub-nav" id="githubSubNav" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="structure-tab" data-bs-toggle="pill" data-bs-target="#structure" type="button" role="tab">Estructura</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="commits-tab" data-bs-toggle="pill" data-bs-target="#commits" type="button" role="tab">Commits</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="repository-tab" data-bs-toggle="pill" data-bs-target="#repository" type="button" role="tab">Repositorio</button>
+                    </li>
+                </ul>
+                
+                <div class="tab-content" id="githubSubNavContent">
+                    <div class="tab-pane fade show active" id="structure" role="tabpanel">
+                        <div class="card">
+                            <div class="card-header">Estructura del Repositorio</div>
+                            <div class="card-body">
+                                <p>El proyecto se gestionó en un repositorio remoto en GitHub, con una estructura organizada en capas típicas de una aplicación ASP.NET Core MVC:</p>
+                                
+                                <div class="row mt-4">
+                                    <div class="col-md-6">
+                                        <div class="card h-100">
+                                            <div class="card-header">Carpetas Principales</div>
+                                            <div class="card-body">
+                                                <ul>
+                                                    <li><strong>Controllers/</strong> - Contiene los controladores principales (Clientes, Productos y Ventas) que gestionan la lógica de negocio y las peticiones</li>
+                                                    <li><strong>Models/</strong> - Define las clases que representan las entidades del sistema como Cliente, Producto, Categoría, Venta y DetalleVenta</li>
+                                                    <li><strong>Views/</strong> - Almacena las vistas asociadas a cada módulo (Clientes, Productos, Ventas)</li>
+                                                    <li><strong>Shared/</strong> - Guarda elementos comunes reutilizables como layouts y partial views</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card h-100">
+                                            <div class="card-header">Otros Elementos</div>
+                                            <div class="card-body">
+                                                <ul>
+                                                    <li><strong>wwwroot/</strong> - Contiene los recursos estáticos como CSS, JavaScript y librerías externas (Bootstrap, FontAwesome, etc.)</li>
+                                                    <li><strong>appsettings.json</strong> - Archivo de configuración con cadenas de conexión y configuraciones</li>
+                                                    <li><strong>Program.cs</strong> - Punto de entrada de la aplicación con configuración de servicios</li>
+                                                    <li><strong>Startup.cs</strong> - Configuración inicial de la aplicación (en versiones anteriores de ASP.NET Core)</li>
+                                                    <li><strong>PinateriaSystem.csproj</strong> - Archivo de proyecto con dependencias y configuraciones</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <h5 class="mt-4">Estructura Detallada</h5>
+                                <div class="code-block">
+                                    PinateriaSystem/<br>
+                                    ├── Controllers/<br>
+                                    │   ├── ClientesController.cs<br>
+                                    │   ├── ProductosController.cs<br>
+                                    │   └── VentasController.cs<br>
+                                    ├── Models/<br>
+                                    │   ├── Cliente.cs<br>
+                                    │   ├── Producto.cs<br>
+                                    │   ├── Categoria.cs<br>
+                                    │   ├── Venta.cs<br>
+                                    │   └── DetalleVenta.cs<br>
+                                    ├── Views/<br>
+                                    │   ├── Clientes/<br>
+                                    │   ├── Productos/<br>
+                                    │   ├── Ventas/<br>
+                                    │   └── Shared/<br>
+                                    ├── wwwroot/<br>
+                                    │   ├── css/<br>
+                                    │   ├── js/<br>
+                                    │   └── lib/<br>
+                                    ├── appsettings.json<br>
+                                    ├── Program.cs<br>
+                                    └── PinateriaSystem.csproj
+                                </div>
+                                
+                                <div class="alert alert-info mt-4">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    Esta organización clara y escalable facilita el desarrollo y mantenimiento del sistema, permitiendo una navegación intuitiva through del código y una fácil expansión con nuevos módulos en el futuro.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-pane fade" id="commits" role="tabpanel">
+                        <div class="card">
+                            <div class="card-header">Historial de Commits</div>
+                            <div class="card-body">
+                                <p>El desarrollo del proyecto se organizó en tres versiones principales, cada una documentada con commits específicos en GitHub:</p>
+                                
+                                <div class="timeline">
+                                    <div class="timeline-item">
+                                        <h5>Versión 1 - Estructura básica con navegación</h5>
+                                        <p><strong>Commit:</strong> "Versión 1 - Estructura básica con navegación (Home, Clientes, Productos, Ventas)"</p>
+                                        <p><strong>Contenido:</strong></p>
+                                        <ul>
+                                            <li>Creación inicial del proyecto ASP.NET Core MVC</li>
+                                            <li>Configuración básica de la solución</li>
+                                            <li>Estructura de carpetas y archivos inicial</li>
+                                            <li>Vistas básicas para Home, Clientes, Productos y Ventas</li>
+                                            <li>Layout principal con menú de navegación</li>
+                                            <li>Configuración de Bootstrap para el diseño</li>
+                                        </ul>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <h5>Versión 2 - CRUD completo</h5>
+                                        <p><strong>Commit:</strong> "Versión 2 - CRUD de Clientes, Productos y Ventas"</p>
+                                        <p><strong>Contenido:</strong></p>
+                                        <ul>
+                                            <li>Implementación de operaciones CRUD completas para Clientes</li>
+                                            <li>Implementación de operaciones CRUD completas para Productos</li>
+                                            <li>Implementación de operaciones CRUD completas para Ventas</li>
+                                            <li>Creación de modelos y contexto de base de datos</li>
+                                            <li>Configuración de Entity Framework Core</li>
+                                            <li>Vistas de formularios para crear y editar registros</li>
+                                            <li>Vistas de listado para mostrar registros</li>
+                                        </ul>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <h5>Versión 3 - Validaciones y mejoras</h5>
+                                        <p><strong>Commit:</strong> "Versión 3 - validaciones y mejoras visuales"</p>
+                                        <p><strong>Contenido:</strong></p>
+                                        <ul>
+                                            <li>Implementación de validaciones en cliente y servidor</li>
+                                            <li>Mejoras visuales con Bootstrap e iconos</li>
+                                            <li>Cálculos automáticos de IGV y totales en ventas</li>
+                                            <li>Mensajes de confirmación y feedback al usuario</li>
+                                            <li>Optimizaciones de usabilidad y experiencia de usuario</li>
+                                            <li>Corrección de errores y ajustes finales</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                                <h5 class="mt-4">Comandos Git Utilizados</h5>
+                                <div class="code-block">
+                                    # Inicializar Git (si aún no está inicializado)<br>
+                                    git init<br><br>
+                                    
+                                    # Añadir todos los archivos actuales<br>
+                                    git add .<br><br>
+                                    
+                                    # Primer commit: Versión 1<br>
+                                    git commit -m "Versión 1 - Estructura básica con navegación (Home, Clientes, Productos, Ventas)"<br><br>
+                                    
+                                    # Crear rama main y subir a GitHub<br>
+                                    git branch -M main<br>
+                                    git remote add origin &lt;URL-de-tu-repo-en-GitHub&gt;<br>
+                                    git push -u origin main<br><br>
+                                    
+                                    # Cuando termines Versión 2:<br>
+                                    git add .<br>
+                                    git commit -m "Versión 2 - CRUD de Clientes, Productos y Ventas"<br>
+                                    git push origin main<br><br>
+                                    
+                                    # Cuando termines Versión 3:<br>
+                                    git add .<br>
+                                    git commit -m "Versión 3 - validaciones y mejoras visuales"<br>
+                                    git push origin main
+                                </div>
+                                
+                                <div class="alert alert-info mt-4">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    Este enfoque de desarrollo por versiones permitió un progreso organizado y documentado, facilitando el control de cambios y la identificación de posibles issues en cada etapa del desarrollo.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-pane fade" id="repository" role="tabpanel">
+                        <div class="card">
+                            <div class="card-header">Repositorio Público</div>
+                            <div class="card-body">
+                                <p>El proyecto está alojado en un repositorio público de GitHub, permitiendo el acceso al código fuente, el historial de commits y la documentación relacionada.</p>
+                                
+                                <div class="text-center my-4">
+                                    <a href="https://github.com/Thiery28/PA1" class="btn btn-primary btn-lg" target="_blank">
+                                        <i class="fab fa-github"></i> Ver Repositorio en GitHub
+                                    </a>
+                                </div>
+                                
+                                <h5>Características del Repositorio</h5>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="card h-100">
+                                            <div class="card-header">Información General</div>
+                                            <div class="card-body">
+                                                <ul>
+                                                    <li><strong>Nombre:</strong> PA1</li>
+                                                    <li><strong>Propietario:</strong> Thiery28</li>
+                                                    <li><strong>Visibilidad:</strong> Público</li>
+                                                    <li><strong>Lenguaje principal:</strong> C#</li>
+                                                    <li><strong>Tecnologías:</strong> ASP.NET Core, Entity Framework, SQL Server, Bootstrap</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card h-100">
+                                            <div class="card-header">Elementos del Repositorio</div>
+                                            <div class="card-body">
+                                                <ul>
+                                                    <li><strong>Código fuente:</strong> Todo el código del proyecto</li>
+                                                    <li><strong>Documentación:</strong> Archivos README y explicaciones</li>
+                                                    <li><strong>Historial de commits:</strong> Registro completo de todos los cambios</li>
+                                                    <li><strong>Issues:</strong> Seguimiento de problemas y mejoras</li>
+                                                    <li><strong>Wiki:</strong> Documentación adicional del proyecto</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <h5 class="mt-4">Cómo Utilizar el Repositorio</h5>
+                                <ol>
+                                    <li><strong>Clonar el repositorio:</strong>
+                                        <div class="code-block">
+                                            git clone https://github.com/Thiery28/PA1.git
+                                        </div>
+                                    </li>
+                                    <li><strong>Abrir en Visual Studio:</strong> Abrir la solución PinateriaSystem.sln</li>
+                                    <li><strong>Restaurar paquetes NuGet:</strong> Asegurarse de que todos los paquetes necesarios estén restaurados</li>
+                                    <li><strong>Configurar la base de datos:</strong> Actualizar la cadena de conexión en appsettings.json</li>
+                                    <li><strong>Ejecutar migraciones:</strong> Aplicar las migraciones de Entity Framework para crear la base de datos</li>
+                                    <li><strong>Ejecutar la aplicación:</strong> Compilar y ejecutar el proyecto</li>
+                                </ol>
+                                
+                                <h5 class="mt-4">Contribuciones</h5>
+                                <p>El repositorio está abierto a contribuciones mediante el flujo estándar de GitHub:</p>
+                                <ol>
+                                    <li>Hacer fork del repositorio</li>
+                                    <li>Crear una rama para la característica o corrección</li>
+                                    <li>Realizar los cambios necesarios</li>
+                                    <li>Hacer commit de los cambios con mensajes descriptivos</li>
+                                    <li>Hacer push a la rama</li>
+                                    <li>Abrir un Pull Request para revisión</li>
+                                </ol>
+                                
+                                <div class="alert alert-warning mt-4">
+                                    <i class="fas fa-exclamation-triangle me-2"></i>
+                                    <strong>Nota:</strong> Antes de contribuir, es recomendable revisar los issues existentes y discutir los cambios propuestos para asegurar que align con la dirección del proyecto.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Conclusiones -->
+            <div class="tab-pane fade" id="conclusions" role="tabpanel">
+                <h2 class="section-title">Conclusiones</h2>
+                
+                <ul class="nav nav-pills sub-nav" id="conclusionsSubNav" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="achievements-tab" data-bs-toggle="pill" data-bs-target="#achievements" type="button" role="tab">Logros</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="challenges-tab" data-bs-toggle="pill" data-bs-target="#challenges" type="button" role="tab">Retos</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="improvements-tab" data-bs-toggle="pill" data-bs-target="#improvements" type="button" role="tab">Mejoras Futuras</button>
+                    </li>
+                </ul>
+                
+                <div class="tab-content" id="conclusionsSubNavContent">
+                    <div class="tab-pane fade show active" id="achievements" role="tabpanel">
+                        <div class="card">
+                            <div class="card-header">Logros Alcanzados</div>
+                            <div class="card-body">
+                                <p>El proyecto ha cumplido satisfactoriamente con sus objetivos principales, logrando implementar un sistema web completo para la gestión de una piñatería.</p>
+                                
+                                <div class="row mt-4">
+                                    <div class="col-md-6">
+                                        <div class="card h-100">
+                                            <div class="card-header">Implementación Exitosa</div>
+                                            <div class="card-body">
+                                                <p>Se implementó exitosamente un sistema web para la gestión de Clientes, Productos y Ventas en una piñatería local, cumpliendo con todos los requisitos funcionales establecidos.</p>
+                                                <ul>
+                                                    <li>Interfaz completa y funcional</li>
+                                                    <li>Base de datos bien diseñada</li>
+                                                    <li>Operaciones CRUD implementadas</li>
+                                                    <li>Cálculos automáticos funcionando</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card h-100">
+                                            <div class="card-header">Operaciones CRUD</div>
+                                            <div class="card-body">
+                                                <p>Se desarrollaron las operaciones básicas CRUD (Crear, Leer, Actualizar y Eliminar) para cada módulo del sistema, permitiendo una gestión completa de los datos.</p>
+                                                <ul>
+                                                    <li>Clientes: gestión completa de información</li>
+                                                    <li>Productos: control de inventario y categorías</li>
+                                                    <li>Ventas: registro y seguimiento de transacciones</li>
+                                                    <li>Validaciones: integridad de datos garantizada</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mt-3">
+                                        <div class="card h-100">
+                                            <div class="card-header">Validaciones de Datos</div>
+                                            <div class="card-body">
+                                                <p>Se integraron validaciones de datos en todos los formularios para garantizar la consistencia y calidad de la información ingresada, tanto en cliente como en servidor.</p>
+                                                <ul>
+                                                    <li>Validaciones en tiempo real</li>
+                                                    <li>Mensajes de error claros</li>
+                                                    <li>Prevención de datos incorrectos</li>
+                                                    <li>Mejora de la calidad de los datos</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mt-3">
+                                        <div class="card h-100">
+                                            <div class="card-header">Mejoras Visuales</div>
+                                            <div class="card-body">
+                                                <p>Se aplicaron mejoras visuales con Bootstrap e íconos para ofrecer una interfaz moderna, intuitiva y amigable al usuario, mejorando significativamente la experiencia de uso.</p>
+                                                <ul>
+                                                    <li>Diseño responsive</li>
+                                                    <li>Interfaz atractiva</li>
+                                                    <li>Navegación intuitiva</li>
+                                                    <li>Experiencia de usuario mejorada</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <h5 class="mt-4">Logros Técnicos</h5>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="card">
+                                            <div class="card-header">Cálculo Automático</div>
+                                            <div class="card-body">
+                                                <p>Se añadió una mejora clave en el módulo de ventas: cálculo automático de IGV (18%) y Total a partir del Subtotal, lo que agiliza el proceso de registro y reduce errores manuales.</p>
+                                                <ul>
+                                                    <li>Cálculos en tiempo real</li>
+                                                    <li>Precisión en los valores calculados</li>
+                                                    <li>Experiencia de usuario mejorada</li>
+                                                    <li>Reducción de errores manuales</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card">
+                                            <div class="card-header">Control de Versiones</div>
+                                            <div class="card-body">
+                                                <p>Se implementó el control de versiones con GitHub, permitiendo mantener un historial claro del desarrollo en distintas fases (Versión 1, 2 y 3) y facilitando la colaboración.</p>
+                                                <ul>
+                                                    <li>Historial de cambios documentado</li>
+                                                    <li>Tres versiones bien diferenciadas</li>
+                                                    <li>Posibilidad de revertir cambios</li>
+                                                    <li>Trabajo colaborativo facilitado</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-pane fade" id="challenges" role="tabpanel">
+                        <div class="card">
+                            <div class="card-header">Retos Enfrentados</div>
+                            <div class="card-body">
+                                <p>Durante el desarrollo del proyecto, se enfrentaron varios desafíos técnicos y de diseño que requirieron investigación, experimentación y resolución creativa de problemas.</p>
+                                
+                                <div class="row mt-4">
+                                    <div class="col-md-6">
+                                        <div class="card h-100">
+                                            <div class="card-header">Relaciones entre Entidades</div>
+                                            <div class="card-body">
+                                                <p>Dificultades iniciales en la definición de las relaciones entre entidades (Cliente-Venta, Producto-DetalleVenta) y la implementación de estas relaciones en Entity Framework.</p>
+                                                <ul>
+                                                    <li>Definición de claves foráneas</li>
+                                                    <li>Configuración de relaciones uno-a-muchos</li>
+                                                    <li>Manejo de eliminación en cascada</li>
+                                                    <li>Configuración de propiedades de navegación</li>
+                                                </ul>
+                                                <p><strong>Solución:</strong> Investigación adicional sobre convenciones de Entity Framework y configuración manual de relaciones mediante Fluent API.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card h-100">
+                                            <div class="card-header">Validaciones</div>
+                                            <div class="card-body">
+                                                <p>Problemas con las validaciones que impedían guardar registros hasta que se ajustaron las propiedades de navegación y se configuraron correctamente las validaciones tanto en cliente como en servidor.</p>
+                                                <ul>
+                                                    <li>Validaciones que bloqueaban operaciones</li>
+                                                    <li>Mensajes de error poco claros</li>
+                                                    <li>Conflictos entre validaciones de cliente y servidor</li>
+                                                    <li>Validaciones de campos dependientes</li>
+                                                </ul>
+                                                <p><strong>Solución:</strong> Revisión exhaustiva de las validaciones, implementación de validaciones personalizadas y mejora de los mensajes de error.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mt-3">
+                                        <div class="card h-100">
+                                            <div class="card-header">Cálculos Dinámicos</div>
+                                            <div class="card-body">
+                                                <p>Desafíos al integrar el cálculo dinámico de impuestos y totales en el formulario de ventas, especialmente para actualizar los valores en tiempo real sin recargar la página.</p>
+                                                <ul>
+                                                    <li>Cálculos en tiempo real con JavaScript</li>
+                                                    <li>Sincronización entre frontend y backend</li>
+                                                    <li>Manejo de decimales y redondeo</li>
+                                                    <li>Actualización de múltiples campos relacionados</li>
+                                                </ul>
+                                                <p><strong>Solución:</strong> Implementación de funciones JavaScript para cálculos en tiempo real y validación adicional en el servidor para garantizar consistencia.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mt-3">
+                                        <div class="card h-100">
+                                            <div class="card-header">Interfaz de Usuario</div>
+                                            <div class="card-body">
+                                                <p>Ajustes necesarios en la interfaz para evitar problemas de visibilidad de texto y botones debido a estilos de Bootstrap y fondos, especialmente en dispositivos móviles.</p>
+                                                <ul>
+                                                    <li>Problemas de contraste y legibilidad</li>
+                                                    <li>Elementos superpuestos en dispositivos pequeños</li>
+                                                    <li>Experiencia inconsistente entre navegadores</li>
+                                                    <li>Diseño no responsive en algunos componentes</li>
+                                                </ul>
+                                                <p><strong>Solución:</strong> Revisión y ajuste de estilos CSS, implementación de media queries para responsive design y testing en múltiples dispositivos y navegadores.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <h5 class="mt-4">Lecciones Aprendidas</h5>
+                                <div class="alert alert-info">
+                                    <i class="fas fa-lightbulb me-2"></i>
+                                    <strong>Planificación anticipada:</strong> La importancia de diseñar cuidadosamente las relaciones de la base de datos antes de comenzar la implementación.<br>
+                                    <strong>Validaciones consistentes:</strong> La necesidad de implementar validaciones tanto en cliente como en servidor para una experiencia de usuario fluida pero segura.<br>
+                                    <strong>Testing temprano:</strong> La ventaja de probar la interfaz en múltiples dispositivos desde las primeras etapas del desarrollo.<br>
+                                    <strong>Documentación:</strong> El valor de mantener un buen historial de commits y documentación para facilitar el mantenimiento.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-pane fade" id="improvements" role="tabpanel">
+                        <div class="card">
+                            <div class="card-header">Mejoras Futuras</div>
+                            <div class="card-body">
+                                <p>El sistema actual representa una base sólida que puede extenderse con funcionalidades adicionales para satisfacer necesidades más avanzadas de gestión de piñaterías.</p>
+                                
+                                <div class="row mt-4">
+                                    <div class="col-md-6">
+                                        <div class="card h-100">
+                                            <div class="card-header">Módulo de Reportes</div>
+                                            <div class="card-body">
+                                                <p>Implementación de un módulo de reportes con gráficos para visualizar las ventas por periodo, producto o cliente, permitiendo un análisis más detallado del negocio.</p>
+                                                <ul>
+                                                    <li>Gráficos de ventas por periodo (diario, semanal, mensual)</li>
+                                                    <li>Análisis de productos más vendidos</li>
+                                                    <li>Reportes de clientes más frecuentes</li>
+                                                    <li>Dashboard con métricas clave del negocio</li>
+                                                    <li>Exportación de reportes a PDF o Excel</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card h-100">
+                                            <div class="card-header">Sistema de Inventario</div>
+                                            <div class="card-body">
+                                                <p>Desarrollo de un sistema de inventario más robusto, que descuente automáticamente el stock al registrar una venta y genere alertas de reposición.</p>
+                                                <ul>
+                                                    <li>Control de stock en tiempo real</li>
+                                                    <li>Alertas de inventario bajo</li>
+                                                    <li>Historial de movimientos de inventario</li>
+                                                    <li>Gestión de múltiples almacenes</li>
+                                                    <li>Integración con módulo de compras</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mt-3">
+                                        <div class="card h-100">
+                                            <div class="card-header">Autenticación y Roles</div>
+                                            <div class="card-body">
+                                                <p>Agregar autenticación y roles de usuario (ejemplo: administrador, vendedor) para un mejor control de acceso y seguridad del sistema.</p>
+                                                <ul>
+                                                    <li>Sistema de login y registro</li>
+                                                    <li>Roles y permisos diferenciados</li>
+                                                    <li>Administración de usuarios</li>
+                                                    <li>Registro de actividades por usuario</li>
+                                                    <li>Personalización de interfaces por rol</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mt-3">
+                                        <div class="card h-100">
+                                            <div class="card-header">Gestión de Clientes</div>
+                                            <div class="card-body">
+                                                <p>Mejorar la gestión de clientes con un historial de compras y un módulo de fidelización para fortalecer la relación con los clientes recurrentes.</p>
+                                                <ul>
+                                                    <li>Historial completo de compras por cliente</li>
+                                                    <li>Sistema de puntos o recompensas</li>
+                                                    <li>Segmentación de clientes</li>
+                                                    <li>Comunicaciones personalizadas</li>
+                                                    <li>Recordatorios de cumpleaños y fechas especiales</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <h5 class="mt-4">Optimizaciones Técnicas</h5>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="card">
+                                            <div class="card-header">Rendimiento</div>
+                                            <div class="card-body">
+                                                <p>Optimizaciones para mejorar el rendimiento del sistema, especialmente con grandes volúmenes de datos.</p>
+                                                <ul>
+                                                    <li>Paginación de listados largos</li>
+                                                    <li>Caché de consultas frecuentes</li>
+                                                    <li>Optimización de índices de base de datos</li>
+                                                    <li>Compresión de recursos estáticos</li>
+                                                    <li>Load balancing para alta disponibilidad</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card">
+                                            <div class="card-header">Dispositivos Móviles</div>
+                                            <div class="card-body">
+                                                <p>Optimizar el diseño para dispositivos móviles con una experiencia más responsiva y adaptada a pantallas táctiles.</p>
+                                                <ul>
+                                                    <li>Interfaz mobile-first</li>
+                                                    <li>Elementos táctiles optimizados</li>
+                                                    <li>Modo offline para operaciones básicas</li>
+                                                    <li>Notificaciones push</li>
+                                                    <li>App nativa para iOS y Android</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <h5 class="mt-4">Integraciones</h5>
+                                <ul>
+                                    <li><strong>Pasarelas de pago:</strong> Integración con sistemas de pago en línea como PayPal, Stripe o mercadopago</li>
+                                    <li><strong>Correo electrónico:</strong> Sistema de notificaciones por email para confirmaciones de venta y recordatorios</li>
+                                    <li><strong>Redes sociales:</strong> Integración con redes sociales para marketing y atención al cliente</li>
+                                    <li><strong>API pública:</strong> Exponer endpoints API para integración con otros sistemas</li>
+                                    <li><strong>Sistema de impresión:</strong> Integración con impresoras fiscales y de tickets</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Equipo -->
+            <div class="tab-pane fade" id="team" role="tabpanel">
+                <h2 class="section-title">Equipo de Desarrollo</h2>
+                
+                <div class="card">
+                    <div class="card-header">Integrantes del Proyecto</div>
+                    <div class="card-body">
+                        <p>El proyecto fue desarrollado por un equipo de estudiantes de la Universidad Continental.</p>
+                        
+                        <div class="row text-center mt-4">
+                            <div class="col-md-4 col-sm-6 mb-4">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <div class="team-avatar mb-3">
+                                            <i class="fas fa-user fa-3x"></i>
+                                        </div>
+                                        <h5>Thiery Henry Vargas</h5>
+                                        <p class="text-muted">ing. Sistemas e informatica</p>
+                                        <div class="d-flex justify-content-center">
+                                            <a href="#" class="text-decoration-none me-2"><i class="fab fa-github"></i></a>
+                                            <a href="#" class="text-decoration-none me-2"><i class="fab fa-linkedin"></i></a>
+                                            <a href="#" class="text-decoration-none"><i class="fas fa-envelope"></i></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-sm-6 mb-4">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <div class="team-avatar mb-3">
+                                            <i class="fas fa-user fa-3x"></i>
+                                        </div>
+                                        <h5>Aderly Isaac Quispe Chavez</h5>
+                                        <p class="text-muted">ing. Sistemas e informatica</p>
+                                        <div class="d-flex justify-content-center">
+                                            <a href="#" class="text-decoration-none me-2"><i class="fab fa-github"></i></a>
+                                            <a href="#" class="text-decoration-none me-2"><i class="fab fa-linkedin"></i></a>
+                                            <a href="#" class="text-decoration-none"><i class="fas fa-envelope"></i></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-sm-6 mb-4">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <div class="team-avatar mb-3">
+                                            <i class="fas fa-user fa-3x"></i>
+                                        </div>
+                                        <h5>Rodrigo Turpo Ordofiez</h5>
+                                        <p class="text-muted">ing. Sistemas e informatica</p>
+                                        <div class="d-flex justify-content-center">
+                                            <a href="#" class="text-decoration-none me-2"><i class="fab fa-github"></i></a>
+                                            <a href="#" class="text-decoration-none me-2"><i class="fab fa-linkedin"></i></a>
+                                            <a href="#" class="text-decoration-none"><i class="fas fa-envelope"></i></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-sm-6 mb-4">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <div class="team-avatar mb-3">
+                                            <i class="fas fa-user fa-3x"></i>
+                                        </div>
+                                        <h5>Brad Carlos Huaman Cruz</h5>
+                                        <p class="text-muted">ing. Sistemas e informatica</p>
+                                        <div class="d-flex justify-content-center">
+                                            <a href="#" class="text-decoration-none me-2"><i class="fab fa-github"></i></a>
+                                            <a href="#" class="text-decoration-none me-2"><i class="fab fa-linkedin"></i></a>
+                                            <a href="#" class="text-decoration-none"><i class="fas fa-envelope"></i></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-sm-6 mb-4">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <div class="team-avatar mb-3">
+                                            <i class="fas fa-user fa-3x"></i>
+                                        </div>
+                                        <h5>Franco Luis Mansilla Huayhua</h5>
+                                        <p class="text-muted">ing. Sistemas e informatica</p>
+                                        <div class="d-flex justify-content-center">
+                                            <a href="#" class="text-decoration-none me-2"><i class="fab fa-github"></i></a>
+                                            <a href="#" class="text-decoration-none me-2"><i class="fab fa-linkedin"></i></a>
+                                            <a href="#" class="text-decoration-none"><i class="fas fa-envelope"></i></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-sm-6 mb-4">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <div class="team-avatar mb-3">
+                                            <i class="fas fa-chalkboard-teacher fa-3x"></i>
+                                       
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card mt-4">
+                    <div class="card-header">Información del Curso</div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5>Universidad Continental</h5>
+                                <ul class="list-unstyled">
+                                    <li><strong>Facultad:</strong> Ingeniería</li>
+                                    <li><strong>Carrera:</strong> Ingeniería de Software</li>
+                                    <li><strong>Asignatura:</strong> Diseño de Software</li>
+                                    <li><strong>Docente:</strong> Hugo Espetia Huamanga</li>
+                                    <li><strong>NRC:</strong> 59117</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5>Proyecto</h5>
+                                <ul class="list-unstyled">
+                                    <li><strong>Nombre:</strong> Sistema de Gestión para Piñatería</li>
+                                    <li><strong>Tipo:</strong> Actividad Práctica</li>
+                                    <li><strong>Año:</strong> 2025</li>
+                                    <li><strong>Lugar:</strong> Cusco, Perú</li>
+                                    <li><strong>Estado:</strong> Completado</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer text-center">
+        <div class="container">
+            <p>Proyecto académico - Diseño de Software - Universidad Continental</p>
+            <p>Docente: Hugo Espetia Huamanga - NRC: 59117</p>
+            <p>"Año de la recuperación y consolidación de la economía peruana"</p>
+            <p>Cusco - 2025</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Activar tooltips de Bootstrap
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl)
+        })
+        
+        // Manejar la visualización de contenido en las pestañas
+        document.addEventListener('DOMContentLoaded', function() {
+            // Activar la primera pestaña de cada sección
+            const tabPanes = document.querySelectorAll('.tab-pane');
+            tabPanes.forEach(pane => {
+                if (pane.classList.contains('active')) {
+                    const firstSubTab = pane.querySelector('.nav-link');
+                    if (firstSubTab) {
+                        firstSubTab.click();
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
